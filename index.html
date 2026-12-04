@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiragana ひらがな</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+Myanmar:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff5f7;--bg2:#ffe3ea;--card:#ffffff;--ink:#3b2630;--mute:#8d6f7a;--pink:#ee6b8b;--pink2:#ff9bb3;--ok:#3bb273;--bad:#e5484d;--line:#f5cdd7;--shadow:0 10px 30px rgba(238,107,139,.18);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22151b;--bg2:#321c26;--card:#2d1c24;--ink:#fbe9ee;--mute:#c79aa8;--line:#4a2d39;--shadow:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#22151b;--bg2:#321c26;--card:#2d1c24;--ink:#fbe9ee;--mute:#c79aa8;--line:#4a2d39;--shadow:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);font-family:"Noto Sans Myanmar","Zen Maru Gothic",system-ui,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;padding:20px 16px 40px}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-size:26px;margin:6px 0 2px;text-align:center}
+.sub{text-align:center;color:var(--mute);font-size:14px;margin:0 0 18px}
+.tabs{display:flex;background:var(--card);border-radius:999px;padding:4px;box-shadow:var(--shadow);margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:600 15px inherit;font-family:inherit;padding:10px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--pink2));transition:width .4s}
+.stat{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:8px 2px 16px}
+.card{position:relative;background:var(--card);border-radius:28px;box-shadow:var(--shadow);height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;border:2px solid var(--line);transition:transform .2s}
+.card:active{transform:scale(.98)}
+.kana{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;font-size:130px;line-height:1;font-weight:700;color:var(--pink)}
+.romaji{font-size:42px;font-weight:700;margin-top:8px;min-height:52px;opacity:0;transform:translateY(8px);transition:.3s}
+.card.flip .romaji{opacity:1;transform:none}
+.hint{position:absolute;bottom:14px;font-size:13px;color:var(--mute)}
+.card.flip .hint{display:none}
+.snd{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);font-size:20px;cursor:pointer}
+.row{display:flex;gap:12px;margin-top:16px}
+.btn{flex:1;border:0;border-radius:18px;padding:15px 8px;font:600 16px inherit;font-family:inherit;cursor:pointer;color:#fff}
+.btn.a{background:#b08a96}.btn.b{background:var(--ok)}.btn.c{background:linear-gradient(135deg,var(--pink),var(--pink2))}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:16px;font:700 22px "Zen Maru Gothic",sans-serif;cursor:pointer}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.done{text-align:center;padding:30px 10px}
+.done .big{font-size:64px}
+.hide{display:none}
+.foot{text-align:center;margin-top:26px;font-size:12px;color:var(--mute)}
+.chart{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:22px}
+.chart span{background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;padding:6px 0;font:700 20px "Zen Maru Gothic",sans-serif;color:var(--mute)}
+.chart span.k{color:#fff;background:var(--pink);border-color:var(--pink)}
+.chart span small{display:block;font-size:10px;font-weight:500}
+.chart span.w{color:#fff;background:var(--bad);border-color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>🌸 ひらがな</h1>
+  <p class="sub">Hiragana ၄၆ လုံးကို အလွယ်တကူ လေ့ကျင့်ရအောင်</p>
+  <div class="tabs"><button id="t1" class="on">📖 လေ့လာမယ်</button><button id="t2">🎯 စမ်းမယ်</button></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="stat"><span id="s1"></span><span id="s2"></span></div>
+
+  <section id="study">
+    <div class="card" id="card"><button class="snd" id="snd" aria-label="sound">🔊</button><div class="kana" id="kana"></div><div class="romaji" id="rom"></div><div class="hint">နှိပ်ပြီး အသံထွက်ကြည့်ပါ 👆</div></div>
+    <div class="row"><button class="btn a" id="again">ထပ်လေ့ကျင့်မယ်</button><button class="btn b" id="know">သိပြီ ✓</button></div>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="card" style="cursor:default;height:220px"><button class="snd" id="snd2" aria-label="sound">🔊</button><div class="kana" id="qk"></div></div>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section id="end" class="done hide"><div class="big">🎉</div><h2 id="endt"></h2><button class="btn c" id="restart" style="width:100%">ပြန်စမယ်</button></section>
+
+  <div class="chart" id="chart"></div>
+  <p class="foot"><span style="color:var(--pink)">●</span> သိပြီ &nbsp; <span style="color:var(--bad)">●</span> မှားရွေးမိတာ<br>ရှေ့ဆက်ရင် ကျပန်းအစီအစဉ်နဲ့ ထပ်ပြပါမယ် ✨</p>
+</div>
+<script>
+const H="あ a,い i,う u,え e,お o,か ka,き ki,く ku,け ke,こ ko,さ sa,し shi,す su,せ se,そ so,た ta,ち chi,つ tsu,て te,と to,な na,に ni,ぬ nu,ね ne,の no,は ha,ひ hi,ふ fu,へ he,ほ ho,ま ma,み mi,む mu,め me,も mo,や ya,ゆ yu,よ yo,ら ra,り ri,る ru,れ re,ろ ro,わ wa,を wo,ん n".split(",").map(s=>{const p=s.split(" ");return{k:p[0],r:p[1]}});
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode="study",queue=[],known=new Set(),wrong=new Set(),cur=null,score=0,tries=0,streak=0,lock=false;
+function speak(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function reset(){queue=shuffle(H);known=new Set();wrong=new Set();score=0;tries=0;streak=0;$("end").classList.add("hide");show();next()}
+function show(){$("study").classList.toggle("hide",mode!=="study");$("quiz").classList.toggle("hide",mode!=="quiz");$("t1").classList.toggle("on",mode==="study");$("t2").classList.toggle("on",mode==="quiz")}
+function stats(){$("pb").style.width=((mode==="quiz"?tries:known.size)/46*100)+"%";
+$("s1").textContent=(mode==="quiz"?"မေးပြီး "+tries:"သိပြီ "+known.size)+" / 46";
+$("s2").textContent=mode==="quiz"?("မှန် "+score+"/"+tries+" · မှား "+wrong.size+" လုံး"+(streak>1?" 🔥"+streak:"")):("ကျန် "+queue.length+" လုံး");
+$("chart").innerHTML=H.map(h=>'<span class="'+(wrong.has(h.k)?"w":known.has(h.k)?"k":"")+'">'+h.k+'<small>'+h.r+'</small></span>').join("")}
+function next(){
+ if(!queue.length){$("study").classList.add("hide");$("quiz").classList.add("hide");$("end").classList.remove("hide");$("endt").textContent=mode==="quiz"?("ပြီးပါပြီ! "+score+"/"+tries+" မှန်ပါတယ်"):"ဟိရဂနာ ၄၆ လုံးလုံး သိသွားပါပြီ!";if(wrong.size)$("endt").textContent+=" မှားခဲ့တာ: "+wrong.size+" လုံး ("+[...wrong].join(" ")+")";stats();return}
+ cur=queue.shift();lock=false;
+ if(mode==="study"){$("card").classList.remove("flip");$("kana").textContent=cur.k;$("rom").textContent=cur.r}
+ else{$("qk").textContent=cur.k;const w=shuffle(H.filter(h=>h.r!==cur.r)).slice(0,3);
+  $("opts").innerHTML="";shuffle(w.concat(cur)).forEach(h=>{const b=document.createElement("button");b.className="opt";b.textContent=h.r;b.onclick=()=>pick(b,h);$("opts").appendChild(b)})}
+ stats()}
+function pick(b,h){if(lock)return;lock=true;tries++;
+ if(h.r===cur.r){b.classList.add("ok");score++;streak++;known.add(cur.k)}
+ else{b.classList.add("bad");streak=0;wrong.add(cur.k);[...$("opts").children].forEach(x=>{if(x.textContent===cur.r)x.classList.add("ok")});}
+ speak(cur.k);stats();setTimeout(next,900)}
+$("card").onclick=()=>{$("card").classList.add("flip");speak(cur.k)};
+$("snd").onclick=e=>{e.stopPropagation();speak(cur.k)};
+$("snd2").onclick=()=>speak(cur.k);
+$("know").onclick=()=>{known.add(cur.k);next()};
+$("again").onclick=()=>{queue.push(cur);next()};
+$("t1").onclick=()=>{mode="study";reset()};
+$("t2").onclick=()=>{mode="quiz";reset()};
+$("restart").onclick=reset;
+reset();
+</script>
+</body>
+</html>
